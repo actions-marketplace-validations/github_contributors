@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -23,4 +23,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the Docker image
-        run: docker build . --file Dockerfile --platform linux/amd64
+        run: docker build . --file Dockerfile --platform linux/amd64 --tag contributors:ci
+      # A change to the image's apt packages must leave git runnable and the app importable.
+      - name: Run git in the image
+        run: docker run --rm --platform linux/amd64 contributors:ci git --version
+      # No network, so uv cannot fetch a dependency the build left out and hide the failure.
+      - name: Import the app in the image
+        run: docker run --rm --network none --platform linux/amd64 contributors:ci python -c "import contributors"

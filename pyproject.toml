@@ -5,18 +5,18 @@ description = "GitHub Action that produces information about contributors over a
 requires-python = ">=3.11"
 dependencies = [
     "PyGithub==2.9.1",
-    "python-dotenv==1.2.3",
+    "python-dotenv==1.2.4",
     "requests==2.34.2",
 ]
 
 [dependency-groups]
 dev = [
-    "black==26.5.1",
-    "flake8==7.3.0",
-    "mypy==2.3.1",
-    "mypy-extensions==1.1.0",
-    "pylint==4.0.7",
-    "pytest==9.1.1",
+    "black==26.12.0",
+    "flake8==7.5.0",
+    "mypy==2.5.0",
+    "mypy-extensions==1.2.0",
+    "pylint==4.2.1",
+    "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "types-requests==2.33.0.20260712",
+    "types-requests==2.33.0.20261030",
 ]
